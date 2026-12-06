@@ -6,29 +6,32 @@ import Streaming from './pages/Streaming.jsx'
 import Match from './pages/Match.jsx'
 import TabBar from './components/TabBar.jsx'
 import { useLocalStorage } from './hooks/useLocalStorage.js'
+import { chave, normalizar } from './services/tmdb.js'
 
 export default function App() {
   // A lista fica no localStorage: recarregou a página, ela continua lá.
+  // Cada item é um filme (tipo 'movie') ou uma série (tipo 'tv').
+  // Itens salvos antes das séries existirem não têm tipo: chave() trata como filme.
   const [lista, setLista] = useLocalStorage('movie-theater:lista', [])
 
-  const estaNaLista = (id) => lista.some((f) => f.id === id)
+  const estaNaLista = (item) => lista.some((f) => chave(f) === chave(item))
 
-  function adicionar(filme) {
+  function adicionar(item) {
     // Guarda só o necessário, não a resposta inteira da API
-    const { id, title, poster_path, release_date } = filme
+    const { id, tipo, title, poster_path, release_date } = normalizar(item)
     setLista((atual) => {
-      if (atual.some((item) => item.id === id)) return atual
-      return [...atual, { id, title, poster_path, release_date, visto: false }]
+      if (atual.some((f) => chave(f) === chave({ id, tipo }))) return atual
+      return [...atual, { id, tipo, title, poster_path, release_date, visto: false }]
     })
   }
 
-  function remover(id) {
-    setLista((atual) => atual.filter((f) => f.id !== id))
+  function remover(item) {
+    setLista((atual) => atual.filter((f) => chave(f) !== chave(item)))
   }
 
-  function alternarVisto(id) {
+  function alternarVisto(item) {
     setLista((atual) => atual.map((f) => (
-      f.id === id ? { ...f, visto: !f.visto } : f
+      chave(f) === chave(item) ? { ...f, visto: !f.visto } : f
     )))
   }
 
@@ -42,7 +45,8 @@ export default function App() {
           <Route path="/streaming" element={<Streaming {...acoes} />} />
           <Route path="/match" element={<Match {...acoes} />} />
           <Route path="/lista" element={<MinhaLista {...acoes} />} />
-          <Route path="/filme/:id" element={<Filme {...acoes} />} />
+          <Route path="/filme/:id" element={<Filme tipo="movie" {...acoes} />} />
+          <Route path="/serie/:id" element={<Filme tipo="tv" {...acoes} />} />
         </Routes>
         <footer>
           <p className="aviso-tmdb">

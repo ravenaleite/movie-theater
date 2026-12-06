@@ -1,19 +1,21 @@
 import { useCallback, useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { filmesNosStreamings, populares, IMG } from '../services/tmdb.js'
+import { tmdb, IMG, chave, rota } from '../services/tmdb.js'
+import Categorias from '../components/Categorias.jsx'
 import { useLocalStorage } from '../hooks/useLocalStorage.js'
 
 // Match a dois, no mesmo celular:
 // 1. a primeira pessoa curte ou passa cada filme
 // 2. passa o celular
-// 3. a segunda pessoa faz o mesmo, com os mesmos filmes
-// 4. aparecem os filmes que os dois curtiram
+// 3. a segunda pessoa faz o mesmo, com os mesmos títulos
+// 4. aparecem os títulos que os dois curtiram
 
 const TAMANHO_BARALHO = 15
 
 export default function Match({ estaNaLista, adicionar }) {
   const [nomes, setNomes] = useLocalStorage('movie-theater:nomes', ['', ''])
   const [streamings] = useLocalStorage('movie-theater:streamings', [])
+  const [categoria, setCategoria] = useLocalStorage('movie-theater:categoria', 'filmes')
   // O andamento da partida fica salvo: dá pra trocar de aba e voltar sem perder nada
   const [etapa, setEtapa] = useLocalStorage('movie-theater:match-etapa', 'inicio') // inicio | pessoa1 | troca | pessoa2 | resultado
   const [baralho, setBaralho] = useLocalStorage('movie-theater:match-baralho', [])
@@ -33,14 +35,15 @@ export default function Match({ estaNaLista, adicionar }) {
     try {
       // Página aleatória para o baralho mudar a cada partida
       const pagina = 1 + Math.floor(Math.random() * 5)
-      const buscar = (p) => (streamings.length ? filmesNosStreamings(streamings, p) : populares(p))
+      const buscar = (p) =>
+        streamings.length ? tmdb.catalogo(categoria, streamings, p) : tmdb.populares(categoria, p)
       let dados = await buscar(pagina)
       // Poucos filmes nos streamings marcados: a página sorteada pode vir vazia.
       // Nesse caso, volta para a página 1, que sempre tem os mais populares.
       if (dados.results.length === 0 && pagina > 1) dados = await buscar(1)
       const comPoster = dados.results.filter((f) => f.poster_path)
       if (comPoster.length === 0) {
-        throw new Error('Não encontrei filmes disponíveis para montar esta partida.')
+        throw new Error('Não encontrei títulos disponíveis para montar esta partida.')
       }
       setBaralho(embaralhar(comPoster).slice(0, TAMANHO_BARALHO))
       setCurtidas([[], []])
@@ -59,7 +62,7 @@ export default function Match({ estaNaLista, adicionar }) {
       if (curtiu) {
         setCurtidas((atual) => {
           const novo = [[...atual[0]], [...atual[1]]]
-          novo[pessoa].push(filme.id)
+          novo[pessoa].push(chave(filme))
           return novo
         })
       }
@@ -114,14 +117,18 @@ export default function Match({ estaNaLista, adicionar }) {
               onChange={(e) => setNomes([nomes[0], e.target.value])}
             />
           </label>
+          <div className="campo">
+            O que vocês querem ver?
+            <Categorias valor={categoria} onMudar={setCategoria} />
+          </div>
           <p className="dica">
             {streamings.length
-              ? `Os filmes vêm dos ${streamings.length} streamings que você marcou.`
-              : 'Os filmes vêm dos mais populares. Marque seus streamings na aba Streaming para filtrar.'}
+              ? `Os títulos vêm dos ${streamings.length} streamings que você marcou.`
+              : 'Os títulos vêm dos mais populares. Marque seus streamings na aba Streaming para filtrar.'}
           </p>
           {erro && <p className="status erro" role="alert">{erro}</p>}
           <button className="btn btn-cheio btn-grande" onClick={comecar} disabled={carregando}>
-            {carregando ? 'Separando os filmes…' : 'Começar'}
+            {carregando ? 'Separando os títulos…' : 'Começar'}
           </button>
         </div>
       </section>
@@ -145,7 +152,7 @@ export default function Match({ estaNaLista, adicionar }) {
 
   if (etapa === 'resultado') {
     const ids = curtidas[0].filter((id) => curtidas[1].includes(id))
-    const matches = baralho.filter((f) => ids.includes(f.id))
+    const matches = baralho.filter((f) => ids.includes(chave(f)))
     return (
       <section>
         <header className="topo">
@@ -155,7 +162,7 @@ export default function Match({ estaNaLista, adicionar }) {
             </h1>
             <p className="slogan">
               {matches.length
-                ? `${nome1} e ${nome2} querem ver ${matches.length === 1 ? 'este filme' : `estes ${matches.length} filmes`}`
+                ? `${nome1} e ${nome2} querem ver ${matches.length === 1 ? 'este título' : `estes ${matches.length} títulos`}`
                 : 'Que tal tentar outra rodada?'}
             </p>
           </div>
@@ -163,15 +170,15 @@ export default function Match({ estaNaLista, adicionar }) {
 
         <ul className="lista">
           {matches.map((f) => (
-            <li key={f.id} className="item">
-              <Link to={`/filme/${f.id}`} className="item-poster" aria-label={`Ver ${f.title}`}>
+            <li key={chave(f)} className="item">
+              <Link to={rota(f)} className="item-poster" aria-label={`Ver ${f.title}`}>
                 <img src={IMG(f.poster_path, 'w92')} alt="" />
               </Link>
               <div className="item-info">
                 <strong>{f.title}</strong>
-                <span>{f.release_date?.slice(0, 4)}</span>
+                <span>{f.tipo === 'tv' ? 'Série · ' : ''}{f.release_date?.slice(0, 4)}</span>
               </div>
-              {estaNaLista(f.id) ? (
+              {estaNaLista(f) ? (
                 <span className="visto">✓ Na lista</span>
               ) : (
                 <button className="btn btn-add" onClick={() => adicionar(f)}>+ Lista</button>
@@ -199,7 +206,7 @@ export default function Match({ estaNaLista, adicionar }) {
       </div>
 
       {filme && (
-        <article className="carta" key={`${pessoa}-${filme.id}`}>
+        <article className="carta" key={`${pessoa}-${chave(filme)}`}>
           <img src={IMG(filme.poster_path, 'w500')} alt={`Pôster de ${filme.title}`} />
           <div className="carta-info">
             <h2>{filme.title}</h2>

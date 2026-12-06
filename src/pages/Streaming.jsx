@@ -1,13 +1,15 @@
 import { useEffect, useState } from 'react'
 import MovieCard from '../components/MovieCard.jsx'
+import Categorias from '../components/Categorias.jsx'
 import { SkeletonGrade } from '../components/Skeleton.jsx'
-import { listarStreamings, filmesNosStreamings } from '../services/tmdb.js'
+import { tmdb, chave } from '../services/tmdb.js'
 import { useLocalStorage } from '../hooks/useLocalStorage.js'
 
 // Quantos serviços mostrar nos botões (o TMDB lista dezenas)
 const LIMITE_SERVICOS = 12
 
 export default function Streaming({ estaNaLista, adicionar }) {
+  const [categoria, setCategoria] = useLocalStorage('movie-theater:categoria', 'filmes')
   const [servicos, setServicos] = useState([])
   // IDs dos streamings que a pessoa marcou: ficam salvos no navegador
   const [escolhidos, setEscolhidos] = useLocalStorage('movie-theater:streamings', [])
@@ -17,12 +19,13 @@ export default function Streaming({ estaNaLista, adicionar }) {
 
   // 1. Carrega a lista de streamings do Brasil uma vez
   useEffect(() => {
-    listarStreamings()
+    tmdb
+      .listarStreamings()
       .then((lista) => setServicos(lista.slice(0, LIMITE_SERVICOS)))
       .catch((e) => setErro(e.message))
   }, [])
 
-  // 2. Sempre que a seleção muda, busca o catálogo
+  // 2. Sempre que a seleção ou a categoria muda, busca o catálogo
   useEffect(() => {
     if (escolhidos.length === 0) {
       setFilmes([])
@@ -31,14 +34,15 @@ export default function Streaming({ estaNaLista, adicionar }) {
     let cancelado = false
     setCarregando(true)
     setErro('')
-    filmesNosStreamings(escolhidos)
+    tmdb
+      .catalogo(categoria, escolhidos)
       .then((dados) => !cancelado && setFilmes(dados.results))
       .catch((e) => !cancelado && setErro(e.message))
       .finally(() => !cancelado && setCarregando(false))
     return () => {
       cancelado = true
     }
-  }, [escolhidos])
+  }, [escolhidos, categoria])
 
   function alternar(id) {
     setEscolhidos(
@@ -74,10 +78,15 @@ export default function Streaming({ estaNaLista, adicionar }) {
 
       <p className="credito-linha">Dados de streaming: JustWatch</p>
 
+      <Categorias valor={categoria} onMudar={setCategoria} />
+
       {escolhidos.length === 0 && !erro && (
         <p className="status">Escolha pelo menos um serviço acima.</p>
       )}
       {erro && <p className="status erro" role="alert">{erro}</p>}
+      {!carregando && !erro && escolhidos.length > 0 && filmes.length === 0 && (
+        <p className="status">Nada dessa categoria nos serviços marcados.</p>
+      )}
 
       {carregando ? (
         <SkeletonGrade />
@@ -85,9 +94,9 @@ export default function Streaming({ estaNaLista, adicionar }) {
         <div className="grade">
           {filmes.map((filme) => (
             <MovieCard
-              key={filme.id}
+              key={chave(filme)}
               filme={filme}
-              naLista={estaNaLista(filme.id)}
+              naLista={estaNaLista(filme)}
               onAdicionar={adicionar}
             />
           ))}

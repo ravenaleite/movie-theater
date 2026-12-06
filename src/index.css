@@ -47,10 +47,23 @@ button { font: inherit; cursor: pointer; }
 .status {color: var(--texto-suave); font-size: 14px; margin: 16px 0; }
 .erro { color: #ff9b8a; }
 
+/* ---------- categorias (Filmes · Séries · Documentários) ---------- */
+.categorias { display: flex; gap: 8px; flex-wrap: wrap; margin: 14px 0; }
+.categoria {
+  height: 34px; padding: 0 14px; border-radius: 17px; border: 1px solid var(--borda);
+  background: transparent; color: #d5d9e0; font-size: 13px; font-weight: 500;
+}
+.categoria.ativa { background: var(--destaque); border-color: var(--destaque); color: var(--fundo); font-weight: 600; }
+.campo .categorias { margin: 0; }
+
 /* ---------- grade de cards ---------- */
 .grade { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 16px 12px; margin-top: 16px; }
 .card { display: flex; flex-direction: column; gap: 6px; }
-.card-poster { aspect-ratio: 2 / 3; border-radius: 10px; overflow: hidden; background: var(--superficie); }
+.card-poster { position: relative; aspect-ratio: 2 / 3; border-radius: 10px; overflow: hidden; background: var(--superficie); }
+.selo {
+  position: absolute; top: 8px; left: 8px; padding: 2px 8px; border-radius: 10px;
+  background: rgba(15, 17, 21, .85); color: var(--destaque); font-size: 11px; font-weight: 600;
+}
 .card-poster img { width: 100%; height: 100%; object-fit: cover; }
 .sem-poster { display: flex; align-items: flex-end; height: 100%; padding: 10px; color: var(--texto); font: 700 14px 'Space Grotesk', sans-serif; text-decoration: none; }
 /* título em até 2 linhas, com reticências só depois da segunda */
