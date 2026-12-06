@@ -33,10 +33,15 @@ export default function Match({ estaNaLista, adicionar }) {
     try {
       // Página aleatória para o baralho mudar a cada partida
       const pagina = 1 + Math.floor(Math.random() * 5)
-      const dados = streamings.length
-        ? await filmesNosStreamings(streamings, pagina)
-        : await populares(pagina)
+      const buscar = (p) => (streamings.length ? filmesNosStreamings(streamings, p) : populares(p))
+      let dados = await buscar(pagina)
+      // Poucos filmes nos streamings marcados: a página sorteada pode vir vazia.
+      // Nesse caso, volta para a página 1, que sempre tem os mais populares.
+      if (dados.results.length === 0 && pagina > 1) dados = await buscar(1)
       const comPoster = dados.results.filter((f) => f.poster_path)
+      if (comPoster.length === 0) {
+        throw new Error('Não encontrei filmes disponíveis para montar esta partida.')
+      }
       setBaralho(embaralhar(comPoster).slice(0, TAMANHO_BARALHO))
       setCurtidas([[], []])
       setPosicao(0)

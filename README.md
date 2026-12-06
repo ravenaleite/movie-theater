@@ -9,7 +9,7 @@ App para buscar filmes, montar uma lista, saber onde assistir no Brasil e escolh
 - **Buscar**: busca filmes pelo título enquanto você digita. Sem busca, mostra os filmes em cartaz nos cinemas do Brasil.
 - **Filme**: sinopse, gêneros, duração, nota, trailer, elenco e onde assistir por assinatura no Brasil.
 - **Streaming**: você marca os serviços que assina e vê o catálogo de filmes deles.
-- **Match a dois**: duas pessoas escolhem no mesmo celular, uma de cada vez, entre 15 filmes. No fim aparecem os filmes que as duas querem ver. No computador, dá para usar as setas ← e →.
+- **Match a dois**: duas pessoas escolhem no mesmo celular, uma de cada vez, entre até 15 filmes. No fim aparecem os filmes que as duas querem ver. No computador, dá para usar as setas ← e →.
 - **Minha lista**: filmes salvos, separados em "Pra assistir" e "Já vi".
 
 A lista, os streamings marcados e a partida do Match ficam salvos no navegador (localStorage).

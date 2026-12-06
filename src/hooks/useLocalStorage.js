@@ -5,7 +5,13 @@ export function useLocalStorage(chave, valorInicial) {
   const [valor, setValor] = useState(() => {
     try {
       const salvo = localStorage.getItem(chave)
-      return salvo ? JSON.parse(salvo) : valorInicial
+      if (!salvo) return valorInicial
+
+      const valorLido = JSON.parse(salvo)
+      if (Array.isArray(valorInicial)) return Array.isArray(valorLido) ? valorLido : valorInicial
+      if (typeof valorInicial === 'string') return typeof valorLido === 'string' ? valorLido : valorInicial
+      if (valorLido !== null && typeof valorLido === typeof valorInicial) return valorLido
+      return valorInicial
     } catch {
       return valorInicial
     }

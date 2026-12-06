@@ -14,18 +14,22 @@ export default function App() {
   const estaNaLista = (id) => lista.some((f) => f.id === id)
 
   function adicionar(filme) {
-    if (estaNaLista(filme.id)) return
     // Guarda só o necessário, não a resposta inteira da API
     const { id, title, poster_path, release_date } = filme
-    setLista([...lista, { id, title, poster_path, release_date, visto: false }])
+    setLista((atual) => {
+      if (atual.some((item) => item.id === id)) return atual
+      return [...atual, { id, title, poster_path, release_date, visto: false }]
+    })
   }
 
   function remover(id) {
-    setLista(lista.filter((f) => f.id !== id))
+    setLista((atual) => atual.filter((f) => f.id !== id))
   }
 
   function alternarVisto(id) {
-    setLista(lista.map((f) => (f.id === id ? { ...f, visto: !f.visto } : f)))
+    setLista((atual) => atual.map((f) => (
+      f.id === id ? { ...f, visto: !f.visto } : f
+    )))
   }
 
   const acoes = { lista, estaNaLista, adicionar, remover, alternarVisto }
