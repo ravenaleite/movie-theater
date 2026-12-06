@@ -2,6 +2,17 @@
   command = "npm run build"
   publish = "dist"
 
+# Funções do servidor (avisos no celular): netlify/functions
+[functions]
+  directory = "netlify/functions"
+  node_bundler = "esbuild"
+
+# O service worker nunca deve ficar em cache velho: senão os avisos param de funcionar
+[[headers]]
+  for = "/sw.js"
+  [headers.values]
+    Cache-Control = "no-cache"
+
 # Faz as rotas do React (/lista, /match, /filme/123) funcionarem ao recarregar a página
 [[redirects]]
   from = "/*"

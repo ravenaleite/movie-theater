@@ -1,18 +1,32 @@
+import { useEffect } from 'react'
 import { Routes, Route } from 'react-router-dom'
 import Busca from './pages/Busca.jsx'
 import MinhaLista from './pages/MinhaLista.jsx'
 import Filme from './pages/Filme.jsx'
 import Streaming from './pages/Streaming.jsx'
 import Match from './pages/Match.jsx'
+import Novidades from './pages/Novidades.jsx'
 import TabBar from './components/TabBar.jsx'
 import { useLocalStorage } from './hooks/useLocalStorage.js'
+import { useNovidades } from './hooks/useNovidades.js'
 import { chave, normalizar } from './services/tmdb.js'
+import { sincronizarPush } from './services/push.js'
 
 export default function App() {
   // A lista fica no localStorage: recarregou a página, ela continua lá.
   // Cada item é um filme (tipo 'movie') ou uma série (tipo 'tv').
   // Itens salvos antes das séries existirem não têm tipo: chave() trata como filme.
   const [lista, setLista] = useLocalStorage('movie-theater:lista', [])
+  const [streamings] = useLocalStorage('movie-theater:streamings', [])
+  const [pushAtivo, setPushAtivo] = useLocalStorage('movie-theater:push-ativo', false)
+  const novidades = useNovidades(lista, streamings, pushAtivo)
+
+  // Avisos no celular ligados: o servidor precisa saber da lista e dos streamings atuais
+  useEffect(() => {
+    if (!pushAtivo) return
+    const timer = setTimeout(() => sincronizarPush({ lista, streamings }).catch(() => {}), 2000)
+    return () => clearTimeout(timer)
+  }, [lista, streamings, pushAtivo])
 
   const estaNaLista = (item) => lista.some((f) => chave(f) === chave(item))
 
@@ -45,6 +59,18 @@ export default function App() {
           <Route path="/streaming" element={<Streaming {...acoes} />} />
           <Route path="/match" element={<Match {...acoes} />} />
           <Route path="/lista" element={<MinhaLista {...acoes} />} />
+          <Route
+            path="/novidades"
+            element={
+              <Novidades
+                novidades={novidades}
+                lista={lista}
+                streamings={streamings}
+                pushAtivo={pushAtivo}
+                setPushAtivo={setPushAtivo}
+              />
+            }
+          />
           <Route path="/filme/:id" element={<Filme tipo="movie" {...acoes} />} />
           <Route path="/serie/:id" element={<Filme tipo="tv" {...acoes} />} />
         </Routes>
@@ -55,7 +81,7 @@ export default function App() {
           <p className="aviso-tmdb">criado por Ravena Leite - 2026</p>
         </footer>
       </main>
-      <TabBar />
+      <TabBar naoLidas={novidades.naoLidas} />
     </div>
   )
 }
