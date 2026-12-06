@@ -44,9 +44,12 @@ export default function App() {
           <Route path="/lista" element={<MinhaLista {...acoes} />} />
           <Route path="/filme/:id" element={<Filme {...acoes} />} />
         </Routes>
-        <p className="aviso-tmdb">
-          Este produto usa a API do TMDB, mas não é endossado nem certificado pelo TMDB.
-        </p>
+        <footer>
+          <p className="aviso-tmdb">
+            Este produto usa a API do TMDB, mas não é endossado nem certificado pelo TMDB.
+          </p>
+          <p className="aviso-tmdb">criado por Ravena Leite - 2026</p>
+        </footer>
       </main>
       <TabBar />
     </div>
