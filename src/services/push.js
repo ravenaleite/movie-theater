@@ -13,8 +13,15 @@ const ehIphone = () => /iPhone|iPad|iPod/.test(navigator.userAgent)
 const instaladoNaTela = () =>
   window.matchMedia?.('(display-mode: standalone)').matches || navigator.standalone === true
 
+// App de computador (Electron) abre o site como arquivo: lá não há service worker nem push.
+// As Novidades continuam funcionando, com o aviso do Windows enquanto o app está aberto.
+export const ehAppDeComputador = () => window.location.protocol === 'file:'
+
 // Diz se dá para ativar os avisos neste aparelho, e por quê não
 export function suportePush() {
+  if (ehAppDeComputador()) {
+    return { ok: false, oculto: true, motivo: 'O app de computador avisa enquanto está aberto.' }
+  }
   if (ehIphone() && !instaladoNaTela()) {
     return {
       ok: false,
@@ -34,7 +41,7 @@ export function suportePush() {
 }
 
 export function registrarServiceWorker() {
-  if (!('serviceWorker' in navigator)) return Promise.resolve(null)
+  if (ehAppDeComputador() || !('serviceWorker' in navigator)) return Promise.resolve(null)
   return navigator.serviceWorker.register('/sw.js').catch(() => null)
 }
 

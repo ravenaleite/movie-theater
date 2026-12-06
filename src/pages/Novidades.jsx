@@ -78,6 +78,8 @@ function AvisosNoCelular({ lista, streamings, pushAtivo, setPushAtivo }) {
     })
   }, [pushAtivo, setPushAtivo])
 
+  if (suporte.oculto) return null
+
   async function alternar() {
     setOcupado(true)
     setErro('')
