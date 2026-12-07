@@ -138,7 +138,7 @@ export default function Match({ estaNaLista, adicionar }) {
   if (etapa === 'troca') {
     return (
       <section className="centro">
-        <p className="emoji" aria-hidden="true">📱</p>
+        <img className="gato-grande" src="/logo-gato.svg" alt="" width="120" height="120" />
         <h1 className="titulo-pagina">Vez de {nome2}</h1>
         <p className="slogan">
           {nome1} já escolheu. Passe o celular sem espiar as respostas!

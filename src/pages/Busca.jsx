@@ -54,11 +54,14 @@ export default function Busca({ lista, estaNaLista, adicionar }) {
   return (
     <section>
       <header className="topo">
-        <div>
-          <h1 className="logo">
-            Movie <span>Theater</span>
-          </h1>
-          <p className="slogan">os filmes que eu guardei pra você</p>
+        <div className="marca">
+          <img className="logo-gato" src="/logo-gato.svg" alt="" width="48" height="48" />
+          <div>
+            <h1 className="logo">
+              Movie <span>Theater</span>
+            </h1>
+            <p className="slogan">os filmes que eu guardei pra você</p>
+          </div>
         </div>
         <span className="contador">{lista.length} na sua lista</span>
       </header>
