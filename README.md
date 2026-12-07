@@ -6,6 +6,13 @@ App para buscar filmes, séries e documentários, montar uma lista, saber onde a
 
 **[▶ Ver o app online](https://movie-theater-ravena.netlify.app)** — funciona no celular (dá para instalar na tela inicial) e no computador.
 
+<p align="center">
+  <img src="docs/prints/busca.jpg" width="200" alt="Tela Buscar, com filmes em cartaz" />
+  <img src="docs/prints/streaming.jpg" width="200" alt="Tela Streaming, com serviços marcados" />
+  <img src="docs/prints/match.jpg" width="200" alt="Match a dois, escolhendo um título" />
+  <img src="docs/prints/filme.jpg" width="200" alt="Página de um filme, com sinopse e onde assistir" />
+</p>
+
 ## Tecnologias
 
 - **React 19** + **Vite** — interface e build
