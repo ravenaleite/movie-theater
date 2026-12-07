@@ -4,6 +4,18 @@
 
 App para buscar filmes, séries e documentários, montar uma lista, saber onde assistir no Brasil, escolher o que ver a dois e receber avisos de novidades. Os dados vêm do TMDB.
 
+**[▶ Ver o app online](https://movie-theater-ravena.netlify.app)** — funciona no celular (dá para instalar na tela inicial) e no computador.
+
+## Tecnologias
+
+- **React 19** + **Vite** — interface e build
+- **React Router** — navegação entre as telas
+- **API do TMDB** — filmes, séries, elenco, trailers e onde assistir (dados do JustWatch)
+- **PWA** — instalável no celular, com avisos (Web Push e service worker)
+- **Netlify** — hospedagem e funções serverless para os avisos diários
+- **Electron** — versão para Windows
+- **CSS puro** — layout responsivo, com ajustes para iPhone (safe area)
+
 ## O que o app faz
 
 - **Filmes, Séries e Documentários**: botões no topo da Busca, do Streaming e do Match escolhem a categoria.
