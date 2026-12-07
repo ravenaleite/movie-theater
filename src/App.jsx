@@ -78,7 +78,11 @@ export default function App() {
         </Routes>
         <footer>
           <p className="aviso-tmdb">
-            criado por Ravena Leite - 2026 · <Link to="/creditos">Créditos</Link>
+            Feito por{' '}
+            <a href="https://www.linkedin.com/in/ravena-leite-3a5804399/" target="_blank" rel="noreferrer">
+              Ravena Leite
+            </a>{' '}
+            · 2026 · <Link to="/creditos">Créditos</Link>
           </p>
         </footer>
       </main>
