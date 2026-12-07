@@ -4,6 +4,10 @@
 
 const BASE = 'https://api.themoviedb.org/3'
 
+// Lojas de aluguel/compra e serviços que não são streaming por assinatura:
+// ficam fora da lista de "marque os que você assina".
+const NAO_SAO_STREAMING = /JustWatch|Store|Google Play|Amazon Video|Channel|with Ads/i
+
 // Gênero "Documentário" no TMDB (mesmo id para filmes e séries)
 export const GENERO_DOC = 99
 
@@ -161,7 +165,9 @@ export function criarTmdb({ token, apiKey, fetch: fazerFetch = globalThis.fetch 
     // Todos os streamings disponíveis no Brasil, na ordem de relevância do TMDB
     async listarStreamings() {
       const dados = await get('/watch/providers/movie', { watch_region: 'BR' })
-      return dados.results.sort(
+      return dados.results
+        .filter((s) => !NAO_SAO_STREAMING.test(s.provider_name))
+        .sort(
         (a, b) => (a.display_priorities?.BR ?? 999) - (b.display_priorities?.BR ?? 999)
       )
     },
