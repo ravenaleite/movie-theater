@@ -193,7 +193,10 @@ button { font: inherit; cursor: pointer; }
 
 /* ---------- rodapé e navegação ---------- */
 .aviso-tmdb { margin: 32px 0 0; font-size: 11px; color: #8a909b; text-align: center; }
-.aviso-tmdb + .aviso-tmdb { margin-top: 6px; }
+.aviso-tmdb a { color: inherit; }
+.creditos { text-align: center; color: var(--texto-suave); font-size: 14px; line-height: 1.5; }
+.creditos .topo { text-align: left; }
+.logo-tmdb { display: block; margin: 24px auto 16px; height: auto; }
 .tabbar {
   position: fixed; left: 0; right: 0; bottom: 0; display: flex; justify-content: center;
   height: calc(64px + env(safe-area-inset-bottom)); padding: 0 env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);

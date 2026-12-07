@@ -1,11 +1,12 @@
 import { useEffect } from 'react'
-import { Routes, Route } from 'react-router-dom'
+import { Routes, Route, Link } from 'react-router-dom'
 import Busca from './pages/Busca.jsx'
 import MinhaLista from './pages/MinhaLista.jsx'
 import Filme from './pages/Filme.jsx'
 import Streaming from './pages/Streaming.jsx'
 import Match from './pages/Match.jsx'
 import Novidades from './pages/Novidades.jsx'
+import Creditos from './pages/Creditos.jsx'
 import TabBar from './components/TabBar.jsx'
 import { useLocalStorage } from './hooks/useLocalStorage.js'
 import { useNovidades } from './hooks/useNovidades.js'
@@ -73,12 +74,12 @@ export default function App() {
           />
           <Route path="/filme/:id" element={<Filme tipo="movie" {...acoes} />} />
           <Route path="/serie/:id" element={<Filme tipo="tv" {...acoes} />} />
+          <Route path="/creditos" element={<Creditos />} />
         </Routes>
         <footer>
           <p className="aviso-tmdb">
-            Este produto usa a API do TMDB, mas não é endossado nem certificado pelo TMDB.
+            criado por Ravena Leite - 2026 · <Link to="/creditos">Créditos</Link>
           </p>
-          <p className="aviso-tmdb">criado por Ravena Leite - 2026</p>
         </footer>
       </main>
       <TabBar naoLidas={novidades.naoLidas} />
