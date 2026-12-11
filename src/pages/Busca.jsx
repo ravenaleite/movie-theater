@@ -4,6 +4,7 @@ import Categorias from '../components/Categorias.jsx'
 import { SkeletonGrade } from '../components/Skeleton.jsx'
 import { tmdb, chave } from '../services/tmdb.js'
 import { useLocalStorage } from '../hooks/useLocalStorage.js'
+import { useTitulo } from '../hooks/useTitulo.js'
 
 // O que aparece antes de digitar, em cada categoria
 const TITULO_DESTAQUES = {
@@ -19,6 +20,7 @@ const PLACEHOLDER = {
 }
 
 export default function Busca({ lista, estaNaLista, adicionar }) {
+  useTitulo(null)
   const [categoria, setCategoria] = useLocalStorage('movie-theater:categoria', 'filmes')
   const [texto, setTexto] = useState('')
   const [filmes, setFilmes] = useState([])

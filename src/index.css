@@ -1,4 +1,6 @@
 :root {
+  /* Barras de rolagem e campos do navegador no tema escuro */
+  color-scheme: dark;
   --fundo: #0f1115;
   --superficie: #1a1d24;
   --borda: #2c313b;
@@ -119,6 +121,12 @@ button { font: inherit; cursor: pointer; }
 .filme-acoes { display: flex; gap: 10px; padding: 20px 16px 0; }
 .filme-acoes .btn { flex: 1; min-height: 46px; font-size: 14px; }
 .bloco { padding: 20px 16px 0; }
+/* No computador: pôster maior e botões sem esticar pela tela toda */
+@media (min-width: 768px) {
+  .filme-fundo { height: 300px; }
+  .filme-poster { width: 150px; }
+  .filme-acoes .btn { flex: 0 1 220px; }
+}
 .bloco h2 { margin: 0 0 8px; font-size: 15px; }
 .bloco p { margin: 0; font-size: 14px; line-height: 1.55; color: #c9cdd4; }
 .streamings { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 10px; }

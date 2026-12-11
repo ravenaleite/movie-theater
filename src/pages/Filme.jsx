@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { tmdb, IMG, normalizar } from '../services/tmdb.js'
 import { SkeletonFilme } from '../components/Skeleton.jsx'
+import { useTitulo } from '../hooks/useTitulo.js'
 
 // Detalhes de um filme (tipo 'movie') ou de uma série (tipo 'tv')
 export default function Filme({ tipo, estaNaLista, adicionar, remover }) {
@@ -9,6 +10,7 @@ export default function Filme({ tipo, estaNaLista, adicionar, remover }) {
   const [filme, setFilme] = useState(null)
   const [streamings, setStreamings] = useState(null)
   const [erro, setErro] = useState('')
+  useTitulo(filme ? normalizar(filme, tipo).title : null)
 
   useEffect(() => {
     let cancelado = false

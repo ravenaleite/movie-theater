@@ -23,9 +23,9 @@ export default function MovieCard({ filme, naLista, onAdicionar }) {
         {ano} · ★ {nota}
       </p>
       {naLista ? (
-        <button className="btn btn-na-lista" disabled>✓ Na lista</button>
+        <button className="btn btn-na-lista" disabled aria-label={`${filme.title} já está na Minha lista`}>✓ Na lista</button>
       ) : (
-        <button className="btn btn-add" onClick={() => onAdicionar(filme)}>+ Minha lista</button>
+        <button className="btn btn-add" onClick={() => onAdicionar(filme)} aria-label={`Adicionar ${filme.title} à Minha lista`}>+ Minha lista</button>
       )}
     </article>
   )

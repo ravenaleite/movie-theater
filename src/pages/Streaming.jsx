@@ -4,11 +4,13 @@ import Categorias from '../components/Categorias.jsx'
 import { SkeletonGrade } from '../components/Skeleton.jsx'
 import { tmdb, chave } from '../services/tmdb.js'
 import { useLocalStorage } from '../hooks/useLocalStorage.js'
+import { useTitulo } from '../hooks/useTitulo.js'
 
 // Quantos serviços mostrar nos botões (o TMDB lista dezenas)
 const LIMITE_SERVICOS = 12
 
 export default function Streaming({ estaNaLista, adicionar }) {
+  useTitulo('Streaming')
   const [categoria, setCategoria] = useLocalStorage('movie-theater:categoria', 'filmes')
   const [servicos, setServicos] = useState([])
   // IDs dos streamings que a pessoa marcou: ficam salvos no navegador
