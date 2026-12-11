@@ -2,10 +2,12 @@ import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { IMG } from '../services/tmdb.js'
 import { suportePush, ativarPush, desativarPush, inscricaoAtual } from '../services/push.js'
+import { useTitulo } from '../hooks/useTitulo.js'
 
 const ICONE = { streaming: '📺', temporada: '🍿', lancamento: '🎬' }
 
 export default function Novidades({ novidades, lista, streamings, pushAtivo, setPushAtivo }) {
+  useTitulo('Novidades')
   const { notificacoes, verificando, erro, verificarAgora, marcarTodasLidas, limpar, verificadoEm } = novidades
 
   // Abriu a página: tudo conta como lido

@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom'
 import { tmdb, IMG, chave, rota } from '../services/tmdb.js'
 import Categorias from '../components/Categorias.jsx'
 import { useLocalStorage } from '../hooks/useLocalStorage.js'
+import { useTitulo } from '../hooks/useTitulo.js'
 
 // Match a dois, no mesmo celular:
 // 1. a primeira pessoa curte ou passa cada filme
@@ -13,6 +14,7 @@ import { useLocalStorage } from '../hooks/useLocalStorage.js'
 const TAMANHO_BARALHO = 15
 
 export default function Match({ estaNaLista, adicionar }) {
+  useTitulo('Match a dois')
   const [nomes, setNomes] = useLocalStorage('movie-theater:nomes', ['', ''])
   const [streamings] = useLocalStorage('movie-theater:streamings', [])
   const [categoria, setCategoria] = useLocalStorage('movie-theater:categoria', 'filmes')

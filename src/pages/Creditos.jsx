@@ -1,6 +1,8 @@
+import { useTitulo } from '../hooks/useTitulo.js'
 // Página de créditos: o aviso do TMDB é obrigatório pelos termos da API,
 // então ele fica aqui, longe da tela principal.
 export default function Creditos() {
+  useTitulo('Créditos')
   return (
     <section className="creditos">
       <header className="topo">

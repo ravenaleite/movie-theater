@@ -1,8 +1,10 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { IMG, chave, rota } from '../services/tmdb.js'
+import { useTitulo } from '../hooks/useTitulo.js'
 
 export default function MinhaLista({ lista, remover, alternarVisto }) {
+  useTitulo('Minha lista')
   const [aba, setAba] = useState('pendentes')
 
   const pendentes = lista.filter((f) => !f.visto)
